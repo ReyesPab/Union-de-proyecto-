@@ -15,6 +15,12 @@ if ($idUsuario) {
     }
 }
 
+<<<<<<< HEAD
+=======
+// Obtener el rol directamente de la sesión (ya está disponible según tu authController)
+$rolSesion = $_SESSION['rol'] ?? $_SESSION['usuario_rol'] ?? null;
+
+>>>>>>> proyectgroup/main
 // Si no se pudieron obtener los datos, usar valores por defecto
 if (!$perfilData) {
     $perfilData = [
@@ -22,7 +28,11 @@ if (!$perfilData) {
         'USUARIO' => $_SESSION['user_usuario'] ?? 'N/A',
         'NOMBRE_USUARIO' => $_SESSION['user_name'] ?? 'Invitado',
         'CORREO_ELECTRONICO' => 'No especificado',
+<<<<<<< HEAD
         'ROL' => 'Sin rol',
+=======
+        'ROL' => $rolSesion ?? 'Sin rol', // ← USAR EL ROL DE LA SESIÓN
+>>>>>>> proyectgroup/main
         'ESTADO_USUARIO' => 'Desconocido',
         'FECHA_CREACION' => date('Y-m-d H:i:s'),
         'FECHA_ULTIMA_CONEXION' => date('Y-m-d H:i:s'),
@@ -30,6 +40,19 @@ if (!$perfilData) {
     ];
 }
 
+<<<<<<< HEAD
+=======
+// SI EL ROL VIENE VACÍO EN LOS DATOS DEL PERFIL, USAR EL DE LA SESIÓN
+if (empty($perfilData['ROL']) || $perfilData['ROL'] === 'Sin rol') {
+    $perfilData['ROL'] = $rolSesion ?? 'Sin rol';
+}
+
+// DEBUG: Verificar qué datos tenemos
+error_log("🎯 PERFIL DATA - Rol: " . ($perfilData['ROL'] ?? 'No disponible'));
+error_log("🎯 SESIÓN - rol: " . ($_SESSION['rol'] ?? 'No en sesión'));
+error_log("🎯 SESIÓN - usuario_rol: " . ($_SESSION['usuario_rol'] ?? 'No en sesión'));
+
+>>>>>>> proyectgroup/main
 // Preparar datos para mostrar
 $nombre = htmlspecialchars($perfilData['NOMBRE_USUARIO'], ENT_QUOTES, 'UTF-8');
 $rol = htmlspecialchars($perfilData['ROL'], ENT_QUOTES, 'UTF-8');

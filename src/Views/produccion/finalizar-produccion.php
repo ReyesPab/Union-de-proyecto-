@@ -1,12 +1,16 @@
 <?php 
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> proyectgroup/main
 // Obtener ID de producción desde GET
 $id_produccion = $_GET['id'] ?? 0;
 if (!$id_produccion) {
     header('Location: /sistema/public/gestion-produccion');
     exit;
 }
+<<<<<<< HEAD
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -20,6 +24,15 @@ if (!$id_produccion) {
 </head>
 <body>
     <?php include dirname(__DIR__) . '/includes/header.php'; ?>
+=======
+
+// Cargar layout común
+require_once dirname(__DIR__) . '/partials/header.php';
+require_once dirname(__DIR__) . '/partials/sidebar.php';
+?>
+
+<main id="main" class="main">
+>>>>>>> proyectgroup/main
 
     <div class="container-fluid">
         <div class="row">
@@ -123,6 +136,7 @@ if (!$id_produccion) {
             </div>
         </div>
     </div>
+<<<<<<< HEAD
 
     <?php include dirname(__DIR__) . '/includes/footer.php'; ?>
 
@@ -134,17 +148,46 @@ if (!$id_produccion) {
     $(document).ready(function() {
         cargarDetalleProduccion();
         
+=======
+    
+    <script>
+    // Esperar a que jQuery esté disponible aunque el footer lo cargue después
+    (function waitForJQ(){
+        if (window.jQuery) {
+            jQuery(function($){
+                initFinalizarProduccion($);
+            });
+        } else {
+            setTimeout(waitForJQ, 50);
+        }
+    })();
+
+    // Variables globales
+    let cantidadPlanificadaGlobal = 0;
+
+    function initFinalizarProduccion($){
+        cargarDetalleProduccion();
+
+>>>>>>> proyectgroup/main
         // Calcular diferencia al cambiar cantidad real
         $('#cantidad_real').on('input', function() {
             calcularDiferencia();
         });
 
         // Enviar formulario
+<<<<<<< HEAD
         $('#formFinalizarProduccion').submit(function(e) {
             e.preventDefault();
             finalizarProduccion();
         });
     });
+=======
+        $('#formFinalizarProduccion').on('submit', function(e) {
+            e.preventDefault();
+            finalizarProduccion();
+        });
+    }
+>>>>>>> proyectgroup/main
 
     function cargarDetalleProduccion() {
         $.ajax({
@@ -157,12 +200,21 @@ if (!$id_produccion) {
                     
                     // Actualizar información básica
                     $('#infoProducto').text(produccion.PRODUCTO);
+<<<<<<< HEAD
                     $('#infoCantidadPlanificada').text(parseFloat(produccion.CANTIDAD_PLANIFICADA).toFixed(2) + ' unidades');
+=======
+                    cantidadPlanificadaGlobal = parseFloat(produccion.CANTIDAD_PLANIFICADA) || 0;
+                    $('#infoCantidadPlanificada').text(cantidadPlanificadaGlobal.toFixed(2) + ' unidades');
+>>>>>>> proyectgroup/main
                     
                     // Actualizar información de la orden
                     var infoHtml = '<p><strong>Estado:</strong> <span class="badge badge-warning">' + produccion.ESTADO + '</span></p>';
                     infoHtml += '<p><strong>Fecha Inicio:</strong> ' + (produccion.FECHA_INICIO ? new Date(produccion.FECHA_INICIO).toLocaleString() : '-') + '</p>';
+<<<<<<< HEAD
                     infoHtml += '<p><strong>Responsable:</strong> ' + produccion.NOMBRE_USUARIO + '</p>';
+=======
+                    infoHtml += '<p><strong>Responsable:</strong> ' + (produccion.NOMBRE_USUARIO || 'Sistema') + '</p>';
+>>>>>>> proyectgroup/main
                     if (produccion.OBSERVACION) {
                         infoHtml += '<p><strong>Observación:</strong> ' + produccion.OBSERVACION + '</p>';
                     }
@@ -202,6 +254,7 @@ if (!$id_produccion) {
     }
 
     function calcularDiferencia() {
+<<<<<<< HEAD
         var cantidadPlanificada = parseFloat('<?php 
             // Esto se debería cargar via AJAX, pero por simplicidad lo dejamos así
             echo "0"; 
@@ -209,6 +262,11 @@ if (!$id_produccion) {
         
         var cantidadReal = parseFloat($('#cantidad_real').val()) || 0;
         var diferencia = cantidadReal - cantidadPlanificada;
+=======
+        const cantidadPlanificada = cantidadPlanificadaGlobal || 0;
+        const cantidadReal = parseFloat($('#cantidad_real').val()) || 0;
+        const diferencia = cantidadReal - cantidadPlanificada;
+>>>>>>> proyectgroup/main
         
         var diferenciaHtml = '';
         if (diferencia > 0) {
@@ -223,7 +281,11 @@ if (!$id_produccion) {
     }
 
     function finalizarProduccion() {
+<<<<<<< HEAD
         var cantidadReal = $('#cantidad_real').val();
+=======
+        const cantidadReal = $('#cantidad_real').val();
+>>>>>>> proyectgroup/main
         
         if (!cantidadReal || cantidadReal <= 0) {
             Swal.fire('Advertencia', 'Ingrese una cantidad real válida', 'warning');
@@ -237,12 +299,21 @@ if (!$id_produccion) {
             type: 'POST',
             data: {
                 id_produccion: <?php echo $id_produccion; ?>,
+<<<<<<< HEAD
                 cantidad_real: cantidadReal,
                 id_usuario: <?php echo $_SESSION["id_usuario"] ?? 0; ?>,
                 modificado_por: '<?php echo $_SESSION["usuario"] ?? "SISTEMA"; ?>'
             },
             success: function(response) {
                 if (response.status === 200) {
+=======
+                // El backend espera 'cantidad_buena'
+                cantidad_buena: cantidadReal,
+                observaciones: $('#observaciones_finalizacion').val() || ''
+            },
+            success: function(response) {
+                if (response && response.status === 200) {
+>>>>>>> proyectgroup/main
                     Swal.fire({
                         icon: 'success',
                         title: '¡Producción Finalizada!',
@@ -254,16 +325,41 @@ if (!$id_produccion) {
                         }
                     });
                 } else {
+<<<<<<< HEAD
                     Swal.fire('Error', response.message, 'error');
                     $('#btnFinalizar').prop('disabled', false).html('<i class="fas fa-check"></i> Finalizar Producción');
                 }
             },
             error: function() {
                 Swal.fire('Error', 'Error de conexión al finalizar producción', 'error');
+=======
+                    const msg = (response && response.message) ? response.message : 'Error inesperado al finalizar producción';
+                    Swal.fire('Error', msg, 'error');
+                    $('#btnFinalizar').prop('disabled', false).html('<i class="fas fa-check"></i> Finalizar Producción');
+                }
+            },
+            error: function(xhr) {
+                let msg = 'Error de conexión al finalizar producción';
+                try {
+                    const json = JSON.parse(xhr.responseText);
+                    if (json && json.message) msg = json.message;
+                } catch(e) {}
+                Swal.fire('Error', msg, 'error');
+>>>>>>> proyectgroup/main
                 $('#btnFinalizar').prop('disabled', false).html('<i class="fas fa-check"></i> Finalizar Producción');
             }
         });
     }
     </script>
+<<<<<<< HEAD
 </body>
 </html>
+=======
+
+</main>
+
+<?php 
+// Pie de página estándar del layout (incluye scripts y cierre de body/html)
+require_once dirname(__DIR__) . '/partials/footer.php'; 
+?>
+>>>>>>> proyectgroup/main

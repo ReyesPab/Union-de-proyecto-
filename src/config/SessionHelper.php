@@ -13,7 +13,10 @@ class SessionHelper {
             }
             session_start();
         }
-        return true;
+    return true;
+            return true;
+        }
+        return false; // Sesión ya estaba iniciada
     }
     
     public static function setUserSession($userData) {
@@ -36,6 +39,7 @@ class SessionHelper {
     
     public static function getUserId() {
         if (!self::startSession()) {
+        if (session_status() == PHP_SESSION_NONE) {
             return null;
         }
         return $_SESSION['id_usuario'] ?? $_SESSION['ID_USUARIO'] ?? $_SESSION['user_id'] ?? null;
@@ -43,6 +47,15 @@ class SessionHelper {
     
     public static function getUsername() {
         if (!self::startSession()) {
+    public static function getUserRoleId() {
+        if (session_status() == PHP_SESSION_NONE) {
+            return null;
+        }
+        return $_SESSION['id_rol'] ?? $_SESSION['ID_ROL'] ?? $_SESSION['user_role'] ?? null;
+    }
+    
+    public static function getUsername() {
+        if (session_status() == PHP_SESSION_NONE) {
             return null;
         }
         return $_SESSION['usuario_nombre'] ?? $_SESSION['user_name'] ?? $_SESSION['USUARIO'] ?? null;
@@ -50,6 +63,7 @@ class SessionHelper {
     
     public static function getUserFullName() {
         if (!self::startSession()) {
+        if (session_status() == PHP_SESSION_NONE) {
             return 'Invitado';
         }
         return $_SESSION['usuario_nombre'] ?? $_SESSION['NOMBRE_USUARIO'] ?? 'Invitado';
@@ -57,6 +71,7 @@ class SessionHelper {
     
     public static function getUserPhoto() {
         if (!self::startSession()) {
+        if (session_status() == PHP_SESSION_NONE) {
             return 'perfil.jpg';
         }
         return $_SESSION['foto_perfil'] ?? 'perfil.jpg';
@@ -64,6 +79,7 @@ class SessionHelper {
     
     public static function setUserPhoto($fotoPerfil) {
         if (!self::startSession()) {
+        if (session_status() == PHP_SESSION_NONE) {
             return false;
         }
         $_SESSION['foto_perfil'] = $fotoPerfil;
@@ -72,9 +88,18 @@ class SessionHelper {
     
     public static function isLoggedIn() {
         if (!self::startSession()) {
+        if (session_status() == PHP_SESSION_NONE) {
             return false;
         }
         return isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true;
+    }
+    
+    public static function isAdmin() {
+        if (session_status() == PHP_SESSION_NONE) {
+            return false;
+        }
+        $id_rol = self::getUserRoleId();
+        return $id_rol == 1; // 1 = Administrador
     }
     
     public static function checkAuth() {
@@ -87,6 +112,16 @@ class SessionHelper {
     
     public static function destroySession() {
         if (self::startSession()) {
+    public static function checkAdmin() {
+        if (!self::isAdmin()) {
+            http_response_code(403);
+            echo json_encode(['status' => 403, 'message' => 'No tiene permisos de administrador']);
+            exit;
+        }
+    }
+    
+    public static function destroySession() {
+        if (session_status() != PHP_SESSION_NONE) {
             session_unset();
             session_destroy();
         }
@@ -95,6 +130,8 @@ class SessionHelper {
     public static function debugSession() {
         if (!self::startSession()) {
             return ['error' => 'No se pudo iniciar sesión'];
+        if (session_status() == PHP_SESSION_NONE) {
+            return ['error' => 'No hay sesión activa'];
         }
         return $_SESSION;
     }

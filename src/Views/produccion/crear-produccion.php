@@ -78,6 +78,7 @@ $usuario_nombre = $_SESSION['usuario_nombre'] ?? $_SESSION['user_name'] ?? 'Invi
         }
         
         .card-header.bg-primary {
+<<<<<<< HEAD
             background: linear-gradient(135deg, var(--primary-color) 0%, #2a4cb3 100%) !important;
         }
         
@@ -87,6 +88,23 @@ $usuario_nombre = $_SESSION['usuario_nombre'] ?? $_SESSION['user_name'] ?? 'Invi
         
         .card-header.bg-success {
             background: linear-gradient(135deg, var(--secondary-color) 0%, #17a673 100%) !important;
+=======
+            /* Orange to dark orange gradient with black text */
+            background: linear-gradient(135deg, #FFA500 0%, #CC5500 100%) !important;
+            color: #000 !important;
+        }
+        
+        .card-header.bg-info {
+            /* Orange to dark orange gradient with black text */
+            background: linear-gradient(135deg, #FFA500 0%, #CC5500 100%) !important;
+            color: #000 !important;
+        }
+        
+        .card-header.bg-success {
+            /* Orange to dark orange gradient with black text */
+            background: linear-gradient(135deg, #FFA500 0%, #CC5500 100%) !important;
+            color: #000 !important;
+>>>>>>> proyectgroup/main
         }
         
         .card-body {
@@ -640,4 +658,8 @@ function validarFormulario() {
     });
 }
 
+<<<<<<< HEAD
     </script>
+=======
+    </script>
+>>>>>>> proyectgroup/main

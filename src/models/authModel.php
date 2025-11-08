@@ -85,7 +85,11 @@ public static function verificarUsuario($usuario, $password) {
     private static function obtenerDatosUsuarioCompletos($usuario) {
         try {
             $con = connectionDB::getConnection();
+<<<<<<< HEAD
             $sql = "SELECT U.*, R.ROL, R.ID_ROL as ROL_ID 
+=======
+            $sql = "SELECT U.*, R.ROL 
+>>>>>>> proyectgroup/main
                     FROM TBL_MS_USUARIOS U 
                     INNER JOIN TBL_MS_ROLES R ON U.ID_ROL = R.ID_ROL 
                     WHERE U.USUARIO = :usuario";
@@ -93,6 +97,7 @@ public static function verificarUsuario($usuario, $password) {
             $query = $con->prepare($sql);
             $query->execute(['usuario' => $usuario]);
             
+<<<<<<< HEAD
             $userData = $query->fetch(PDO::FETCH_ASSOC);
             
             // Debug log para verificar los datos del usuario
@@ -104,6 +109,9 @@ public static function verificarUsuario($usuario, $password) {
             }
             
             return $userData;
+=======
+            return $query->fetch(PDO::FETCH_ASSOC);
+>>>>>>> proyectgroup/main
         } catch (\PDOException $e) {
             error_log("authModel::obtenerDatosUsuarioCompletos -> " . $e->getMessage());
             return null;

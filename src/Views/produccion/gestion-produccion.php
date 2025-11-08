@@ -58,14 +58,20 @@ $id_usuario = $_SESSION['ID_USUARIO'] ??
     
     <style>
         :root {
+<<<<<<< HEAD
             --primary-color: #667eea;
             --secondary-color: #764ba2;
+=======
+            --primary-color: #cf8011ff;
+            --secondary-color: #D7A86E;
+>>>>>>> proyectgroup/main
             --success-color: #28a745;
             --warning-color: #ffc107;
             --danger-color: #dc3545;
         }
         
         body {
+<<<<<<< HEAD
             background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             min-height: 100vh;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -73,6 +79,25 @@ $id_usuario = $_SESSION['ID_USUARIO'] ??
         
         .navbar-custom {
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+=======
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eaf1 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        /* Adaptación a sidebar (local para esta vista) */
+        #page-content {
+            margin-left: 240px; /* ancho sidebar */
+            transition: margin-left 0.3s ease;
+        }
+        @media (max-width: 992px) {
+            #page-content { margin-left: 0; }
+        }
+        /* Cuando el sidebar está colapsado en escritorio */
+        .sidebar.collapsed ~ #page-content { margin-left: 70px; }
+        
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #6b4c1a 100%);
+>>>>>>> proyectgroup/main
             box-shadow: 0 2px 15px rgba(0,0,0,0.1);
         }
         
@@ -85,9 +110,16 @@ $id_usuario = $_SESSION['ID_USUARIO'] ??
         }
         
         .header-gradient {
+<<<<<<< HEAD
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: white;
             padding: 30px 0;
+=======
+            background: linear-gradient(135deg, var(--primary-color) 0%, #6b4c1a 100%);
+            color: white;
+            padding: 30px 0;
+            border-radius: 12px;
+>>>>>>> proyectgroup/main
         }
         
         .stats-card {
@@ -96,11 +128,19 @@ $id_usuario = $_SESSION['ID_USUARIO'] ??
             box-shadow: 0 5px 15px rgba(0,0,0,0.08);
             transition: all 0.3s ease;
             border-left: 4px solid var(--primary-color);
+<<<<<<< HEAD
+=======
+            background: white;
+>>>>>>> proyectgroup/main
         }
         
         .stats-card:hover {
             transform: translateY(-5px);
+<<<<<<< HEAD
             box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+=======
+            box-shadow: 0 10px 25px rgba(75, 46, 5, 0.15);
+>>>>>>> proyectgroup/main
         }
         
         .stats-card.warning { border-left-color: var(--warning-color); }
@@ -108,27 +148,49 @@ $id_usuario = $_SESSION['ID_USUARIO'] ??
         .stats-card.info { border-left-color: #17a2b8; }
         
         .btn-primary-custom {
+<<<<<<< HEAD
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+=======
+            background: linear-gradient(135deg, var(--primary-color) 0%, #6b4c1a 100%);
+>>>>>>> proyectgroup/main
             border: none;
             border-radius: 8px;
             padding: 10px 20px;
             font-weight: 600;
             transition: all 0.3s ease;
+<<<<<<< HEAD
+=======
+            color: white;
+>>>>>>> proyectgroup/main
         }
         
         .btn-primary-custom:hover {
             transform: translateY(-2px);
+<<<<<<< HEAD
             box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+=======
+            box-shadow: 0 5px 15px rgba(75, 46, 5, 0.4);
+            background: linear-gradient(135deg, #5a3a0a 0%, #7d5a2a 100%);
+            color: white;
+>>>>>>> proyectgroup/main
         }
         
         .table-custom {
             border-radius: 10px;
             overflow: hidden;
             box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+<<<<<<< HEAD
         }
         
         .table-custom thead {
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+=======
+            background: white;
+        }
+        
+        .table-custom thead {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #6b4c1a 100%);
+>>>>>>> proyectgroup/main
             color: white;
         }
         
@@ -142,9 +204,47 @@ $id_usuario = $_SESSION['ID_USUARIO'] ??
         .filtros-section {
             background: white;
             border-radius: 12px;
+<<<<<<< HEAD
             padding: 25px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.08);
             margin-bottom: 25px;
+=======
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .filtros-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #6b4c1a 100%);
+            color: white;
+            padding: 15px 20px;
+            margin: -20px -20px 20px -20px;
+            border-radius: 12px 12px 0 0;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #4B2E05;
+            margin-bottom: 8px;
+        }
+        
+        .form-select, .form-control {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 8px 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-select:focus, .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(75, 46, 5, 0.25);
+        }
+        
+        .card-header-custom {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #6b4c1a 100%) !important;
+            color: white;
+>>>>>>> proyectgroup/main
         }
     </style>
 </head>
@@ -154,6 +254,11 @@ $id_usuario = $_SESSION['ID_USUARIO'] ??
     <!-- Navbar Simple y Compatible -->
  
 
+<<<<<<< HEAD
+=======
+    <!-- Contenido principal adaptativo al sidebar -->
+    <div id="page-content">
+>>>>>>> proyectgroup/main
     <div class="container mt-4">
         <!-- Header Principal -->
         <div class="header-gradient rounded-3 mb-4">
@@ -245,6 +350,7 @@ $id_usuario = $_SESSION['ID_USUARIO'] ??
             </div>
         </div>
 
+<<<<<<< HEAD
         <!-- Filtros -->
         <div class="filtros-section">
             <div class="row align-items-center mb-3">
@@ -257,12 +363,32 @@ $id_usuario = $_SESSION['ID_USUARIO'] ??
                     <button type="button" id="btnLimpiar" class="btn btn-outline-secondary">
                         <i class="fas fa-eraser me-1"></i>Limpiar Filtros
                     </button>
+=======
+        <!-- Filtros - Sin título y con aplicación automática -->
+        <div class="filtros-section">
+            <div class="filtros-header">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h5 class="mb-0">
+                            <i class="fas fa-filter me-2"></i>Filtros de Búsqueda
+                        </h5>
+                    </div>
+                    <div class="col-auto">
+                        <button type="button" id="btnLimpiar" class="btn btn-outline-light btn-sm">
+                            <i class="fas fa-eraser me-1"></i>Limpiar Filtros
+                        </button>
+                    </div>
+>>>>>>> proyectgroup/main
                 </div>
             </div>
             
             <div class="row g-3">
                 <div class="col-md-3">
+<<<<<<< HEAD
                     <label class="form-label fw-bold text-dark">Estado de Producción</label>
+=======
+                    <label class="form-label">Estado de Producción</label>
+>>>>>>> proyectgroup/main
                     <select class="form-select" id="filtroEstado">
                         <option value="">Todos los estados</option>
                         <option value="PLANIFICADO">🟡 Planificado</option>
@@ -272,6 +398,7 @@ $id_usuario = $_SESSION['ID_USUARIO'] ??
                     </select>
                 </div>
                 <div class="col-md-2">
+<<<<<<< HEAD
                     <label class="form-label fw-bold text-dark">Fecha Desde</label>
                     <input type="date" class="form-control" id="filtroFechaDesde">
                 </div>
@@ -281,14 +408,29 @@ $id_usuario = $_SESSION['ID_USUARIO'] ??
                 </div>
                 <div class="col-md-3">
                     <label class="form-label fw-bold text-dark">Producto</label>
+=======
+                    <label class="form-label">Fecha Desde</label>
+                    <input type="date" class="form-control" id="filtroFechaDesde">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Fecha Hasta</label>
+                    <input type="date" class="form-control" id="filtroFechaHasta">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Producto</label>
+>>>>>>> proyectgroup/main
                     <select class="form-select" id="filtroProducto">
                         <option value="">Cargando productos...</option>
                     </select>
                 </div>
                 <div class="col-md-2 d-flex align-items-end">
+<<<<<<< HEAD
                     <button type="button" id="btnFiltrar" class="btn btn-primary-custom w-100">
                         <i class="fas fa-search me-1"></i>Aplicar Filtros
                     </button>
+=======
+                    <!-- Botón eliminado - los filtros se aplican automáticamente -->
+>>>>>>> proyectgroup/main
                 </div>
             </div>
         </div>
@@ -326,6 +468,10 @@ $id_usuario = $_SESSION['ID_USUARIO'] ??
             </div>
         </div>
     </div>
+<<<<<<< HEAD
+=======
+    </div>
+>>>>>>> proyectgroup/main
 
     <!-- Scripts CDN -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -346,10 +492,31 @@ $id_usuario = $_SESSION['ID_USUARIO'] ??
         cargarProductos();
         inicializarDataTable();
         
+<<<<<<< HEAD
         $('#btnFiltrar').click(aplicarFiltros);
         $('#btnLimpiar').click(limpiarFiltros);
     });
 
+=======
+        // Solo mantener el botón de limpiar filtros
+        $('#btnLimpiar').click(limpiarFiltros);
+
+        // Aplicación automática de filtros con debounce
+        const aplicarFiltrosDebounced = debounce(aplicarFiltros, 500);
+        $('#filtroEstado, #filtroProducto').on('change', aplicarFiltrosDebounced);
+        $('#filtroFechaDesde, #filtroFechaHasta').on('input change', aplicarFiltrosDebounced);
+    });
+
+    // Utilidad: debounce para limitar llamadas sucesivas
+    function debounce(fn, delay = 300) {
+        let t;
+        return (...args) => {
+            clearTimeout(t);
+            t = setTimeout(() => fn.apply(null, args), delay);
+        };
+    }
+
+>>>>>>> proyectgroup/main
     function cargarProductos() {
         console.log('📦 Cargando lista de productos...');
         
@@ -481,6 +648,12 @@ $id_usuario = $_SESSION['ID_USUARIO'] ??
                                 <button class="btn btn-info ver-detalle" data-id="${data.ID_PRODUCCION}" title="Ver detalle">
                                     <i class="fas fa-eye"></i>
                                 </button>
+<<<<<<< HEAD
+=======
+                                <button class="btn btn-secondary descargar-pdf" data-id="${data.ID_PRODUCCION}" title="Descargar PDF">
+                                    <i class="fas fa-file-pdf"></i>
+                                </button>
+>>>>>>> proyectgroup/main
                                 ${data.ESTADO === 'PLANIFICADO' ? 
                                     `<button class="btn btn-warning iniciar-produccion" data-id="${data.ID_PRODUCCION}" title="Iniciar producción">
                                         <i class="fas fa-play"></i>
@@ -505,16 +678,44 @@ $id_usuario = $_SESSION['ID_USUARIO'] ??
     }
 
     function aplicarFiltros() {
+<<<<<<< HEAD
         const params = {
             estado: $('#filtroEstado').val(),
             fecha_desde: $('#filtroFechaDesde').val(),
             fecha_hasta: $('#filtroFechaHasta').val(),
+=======
+        const fechaDesde = $('#filtroFechaDesde').val();
+        const fechaHasta = $('#filtroFechaHasta').val();
+
+        // Validación rápida de rango de fechas
+        if (fechaDesde && fechaHasta && new Date(fechaDesde) > new Date(fechaHasta)) {
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'warning',
+                title: 'Rango de fechas inválido',
+                text: 'La fecha "Desde" no puede ser mayor que la fecha "Hasta"',
+                showConfirmButton: false,
+                timer: 2000
+            });
+            return;
+        }
+
+        const params = {
+            estado: $('#filtroEstado').val(),
+            fecha_desde: fechaDesde,
+            fecha_hasta: fechaHasta,
+>>>>>>> proyectgroup/main
             id_producto: $('#filtroProducto').val()
         };
         
         const url = '/sistema/public/produccion?caso=obtenerOrdenesProduccion&' + $.param(params);
+<<<<<<< HEAD
         console.log('🔍 Aplicando filtros:', params);
         console.log('🔗 URL:', url);
+=======
+        console.log('🔍 Aplicando filtros automáticamente:', params);
+>>>>>>> proyectgroup/main
         
         tablaOrdenes.ajax.url(url).load();
     }
@@ -561,6 +762,16 @@ $id_usuario = $_SESSION['ID_USUARIO'] ??
         iniciarProduccion(id);
     });
 
+<<<<<<< HEAD
+=======
+    $(document).on('click', '.descargar-pdf', function() {
+        const id = $(this).data('id');
+        console.log('📄 Descargar PDF de producción:', id);
+        // Ruta corregida para pasar por el front controller
+        window.open('/sistema/public/index.php?route=reporte_produccion_pdf&id=' + id, '_blank');
+    });
+
+>>>>>>> proyectgroup/main
     $(document).on('click', '.finalizar-produccion', function() {
         const id = $(this).data('id');
         console.log('✅ Finalizar producción:', id);

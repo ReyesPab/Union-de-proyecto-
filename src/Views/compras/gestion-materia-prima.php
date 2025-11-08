@@ -611,9 +611,13 @@ try {
                                 <button type="button" class="btn btn-outline-info" onclick="editarMateriaPrima(${item.ID_MATERIA_PRIMA})" title="Editar">
                                     <i class="bi bi-pencil"></i>
                                 </button>
+<<<<<<< HEAD
                                 <button type="button" class="btn btn-outline-warning" onclick="ajustarInventario(${item.ID_MATERIA_PRIMA}, '${item.NOMBRE}')" title="Ajustar Inventario">
                                     <i class="bi bi-sliders"></i>
                                 </button>
+=======
+                               
+>>>>>>> proyectgroup/main
                             </div>
                         </td>
                     </tr>

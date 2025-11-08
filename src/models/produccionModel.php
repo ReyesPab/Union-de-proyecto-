@@ -1139,5 +1139,142 @@ public static function actualizarProducto($datos) {
     }
 }
 
+<<<<<<< HEAD
+=======
+/**
+ * Registrar pérdidas de producción
+ */
+public static function registrarPerdidasProduccion($datos) {
+    try {
+        $con = connectionDB::getConnection();
+        
+        error_log("🎯 INICIANDO REGISTRAR PÉRDIDAS PRODUCCIÓN");
+        error_log("📦 Datos recibidos: " . print_r($datos, true));
+        
+        // Validar datos requeridos
+        $required_fields = ['id_produccion', 'id_usuario', 'perdidas', 'modificado_por'];
+        foreach ($required_fields as $field) {
+            if (empty($datos[$field])) {
+                return [
+                    'success' => false,
+                    'message' => "El campo $field es obligatorio"
+                ];
+            }
+        }
+        
+        // Validar que haya al menos una pérdida
+        if (empty($datos['perdidas']) || !is_array($datos['perdidas']) || count($datos['perdidas']) === 0) {
+            return [
+                'success' => false,
+                'message' => 'Debe registrar al menos una pérdida'
+            ];
+        }
+        
+        // Convertir pérdidas a JSON
+        $perdidas_json = json_encode($datos['perdidas']);
+        
+        // Llamar al procedimiento almacenado
+        $sql = "CALL SP_PERDIDAS_DE_PRODUCCION(:id_produccion, :id_usuario, :perdidas_json, :modificado_por, @resultado)";
+        
+        $query = $con->prepare($sql);
+        $query->execute([
+            'id_produccion' => $datos['id_produccion'],
+            'id_usuario' => $datos['id_usuario'],
+            'perdidas_json' => $perdidas_json,
+            'modificado_por' => $datos['modificado_por']
+        ]);
+        
+        // Obtener resultado
+        $result = $con->query("SELECT @resultado as resultado")->fetch(PDO::FETCH_ASSOC);
+        
+        error_log("📦 Resultado del procedimiento: " . $result['resultado']);
+        
+        if (strpos($result['resultado'], 'OK:') === 0) {
+            return [
+                'success' => true,
+                'message' => $result['resultado']
+            ];
+        } else {
+            return [
+                'success' => false,
+                'message' => $result['resultado']
+            ];
+        }
+        
+    } catch (\PDOException $e) {
+        error_log("💥 ERROR en produccionModel::registrarPerdidasProduccion: " . $e->getMessage());
+        return [
+            'success' => false,
+            'message' => 'Error en la base de datos: ' . $e->getMessage()
+        ];
+    }
+}
+
+/**
+ * Obtener catálogo de motivos de pérdida
+ */
+public static function obtenerMotivosPerdida() {
+    try {
+        $con = connectionDB::getConnection();
+        
+        $sql = "SELECT ID_MOTIVO, CODIGO, MOTIVO, DESCRIPCION 
+                FROM tbl_catalogo_motivos_perdida 
+                WHERE ESTADO = 'ACTIVO'
+                ORDER BY MOTIVO";
+        
+        $query = $con->prepare($sql);
+        $query->execute();
+        
+        return [
+            'success' => true,
+            'data' => $query->fetchAll(PDO::FETCH_ASSOC)
+        ];
+        
+    } catch (\PDOException $e) {
+        error_log("produccionModel::obtenerMotivosPerdida -> " . $e->getMessage());
+        return [
+            'success' => false,
+            'message' => 'Error en la base de datos: ' . $e->getMessage()
+        ];
+    }
+}
+
+/**
+ * Obtener pérdidas por producción
+ */
+public static function obtenerPerdidasPorProduccion($id_produccion) {
+    try {
+        $con = connectionDB::getConnection();
+        
+        $sql = "SELECT 
+                    pp.ID_PERDIDA,
+                    pp.CANTIDAD_PERDIDA,
+                    pp.MOTIVO_PERDIDA,
+                    pp.DESCRIPCION,
+                    pp.FECHA_PERDIDA,
+                    u.NOMBRE_USUARIO as REGISTRADO_POR
+                FROM tbl_perdidas_produccion pp
+                JOIN tbl_ms_usuarios u ON pp.ID_USUARIO = u.ID_USUARIO
+                WHERE pp.ID_PRODUCCION = :id_produccion
+                ORDER BY pp.FECHA_PERDIDA DESC";
+        
+        $query = $con->prepare($sql);
+        $query->execute(['id_produccion' => $id_produccion]);
+        
+        return [
+            'success' => true,
+            'data' => $query->fetchAll(PDO::FETCH_ASSOC)
+        ];
+        
+    } catch (\PDOException $e) {
+        error_log("produccionModel::obtenerPerdidasPorProduccion -> " . $e->getMessage());
+        return [
+            'success' => false,
+            'message' => 'Error en la base de datos: ' . $e->getMessage()
+        ];
+    }
+}
+
+>>>>>>> proyectgroup/main
 }
 ?>

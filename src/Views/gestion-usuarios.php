@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <?php require_once 'partials/header.php'; ?>
 <?php require_once 'partials/sidebar.php'; ?>
 
@@ -33,6 +34,102 @@
                     </div>
                 </div>
 
+=======
+<?php 
+// ========== GESTIÓN DE SESIÓN OPTIMIZADA ==========
+require_once __DIR__ . '/../config/SessionHelper.php';
+require_once __DIR__ . '/../config/PermisosHelper.php';
+require_once __DIR__ . '/../models/permisosModel.php';
+require_once __DIR__ . '/../Views/partials/header.php'; 
+require_once __DIR__ . '/../Views/partials/sidebar.php'; 
+use App\config\SessionHelper;
+use App\config\PermisosHelper;
+
+// Iniciar sesión de forma segura
+SessionHelper::startSession();
+
+// Verificar autenticación
+if (!SessionHelper::isLoggedIn()) {
+    echo "<script>
+        alert('Sesión no encontrada. Serás redirigido al login.');
+        window.location.href = '/sistema/public/login';
+    </script>";
+    exit;
+}
+
+// Obtener datos del usuario
+$nombre_usuario = SessionHelper::getUserFullName();
+$id_usuario = SessionHelper::getUserId();
+
+// ========== VERIFICACIÓN DE PERMISOS ==========
+PermisosHelper::requirePermission('GESTION_USUARIOS', 'CONSULTAR');
+
+// Verificar permisos para acciones específicas
+$puedeCrear = PermisosHelper::checkPermission('GESTION_USUARIOS', 'CREAR');
+$puedeEditar = PermisosHelper::checkPermission('GESTION_USUARIOS', 'ACTUALIZAR');
+$puedeEliminar = PermisosHelper::checkPermission('GESTION_USUARIOS', 'ELIMINAR');
+$puedeResetPassword = PermisosHelper::checkPermission('GESTION_USUARIOS', 'ACTUALIZAR');
+
+// Debug de permisos
+error_log("🔐 PERMISOS USUARIO $id_usuario - Crear: " . ($puedeCrear ? 'SI' : 'NO') . 
+          ", Editar: " . ($puedeEditar ? 'SI' : 'NO') . 
+          ", Eliminar: " . ($puedeEliminar ? 'SI' : 'NO'));
+?>
+
+<main id="main" class="main">
+    <div class="container-fluid">
+        
+        <!-- Header -->
+        <div class="page-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="h2 mb-0">Gestión de Usuarios</h1>
+                <div class="d-flex gap-2">
+                    <!-- Botón Crear Usuario -->
+                    <?php if ($puedeCrear): ?>
+                    <a href="/sistema/public/crear-usuario" class="btn btn-success">
+                        <i class="bi bi-plus-circle"></i> Crear Usuario
+                    </a>
+                    <?php endif; ?>
+                    
+                    <!-- Botón Exportar PDF -->
+                    <button id="btnExportarPDF" class="btn btn-danger">
+                        <i class="bi bi-file-pdf"></i> Exportar PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Card -->
+        <div class="card">
+            <div class="card-body">
+                <!-- Filtros Centrados -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="bg-light p-3 rounded">
+                            <div class="row g-3 align-items-end justify-content-center">
+                                <div class="col-md-4">
+                                    <label for="ordenarPor" class="form-label">Ordenar por:</label>
+                                    <select id="ordenarPor" class="form-select">
+                                        <option value="0">Usuario (A-Z)</option>
+                                        <option value="1">Nombre (A-Z)</option>
+                                        <option value="6">Fecha Creación (Más reciente)</option>
+                                        <option value="7">Fecha Vencimiento (Próximo a vencer)</option>
+                                        <option value="4">Estado</option>
+                                        <option value="3">Correo Electrónico</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <button id="btnRefrescar" class="btn btn-outline-primary w-100">
+                                        <i class="bi bi-arrow-clockwise"></i> Refrescar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading y Mensajes -->
+>>>>>>> proyectgroup/main
                 <div id="loadingMessage" class="alert alert-info text-center">
                     <div class="spinner-border spinner-border-sm me-2" role="status"></div>
                     Cargando usuarios...
@@ -41,6 +138,7 @@
                     Error al cargar los usuarios. Verifica la consola para más detalles.
                 </div>
                 
+<<<<<<< HEAD
                 <table id="tablaUsuarios" class="table table-striped table-bordered" style="display: none;">
                     <thead>
                         <tr>
@@ -92,10 +190,40 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
                     <button type="button" class="btn btn-primary" id="btnResetPassword">Resetear</button>
+=======
+                <!-- Tabla con estilo del ejemplo -->
+                <div class="table-responsive">
+                    <table id="tablaUsuarios" class="table table-hover" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Nombre de Usuario</th>
+                                <th>Rol</th>
+                                <th>Correo Electrónico</th>
+                                <th>Estado</th>
+                                <th>Fecha de Creación</th>
+                                <th>Fecha de Vencimiento</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Los datos se cargan via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No Results -->
+                <div class="text-center mt-4" id="sinResultados" style="display: none;">
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        No se encontraron usuarios registrados en el sistema.
+                    </div>
+>>>>>>> proyectgroup/main
                 </div>
             </div>
         </div>
     </div>
+<<<<<<< HEAD
 
     <!-- Modal Bloquear Usuario -->
     <div class="modal fade" id="modalEliminarUsuario" tabindex="-1">
@@ -119,6 +247,11 @@
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </main>
+=======
+</main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+>>>>>>> proyectgroup/main
 
 <!-- Vendor JS Files -->
 <script src="/sistema/src/Views/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -304,6 +437,7 @@
                         title: 'Fecha de Vencimiento'
                     },
                     {
+<<<<<<< HEAD
                         data: 'ID_USUARIO',
                         title: 'Acciones',
                         render: function(data, type, row) {
@@ -324,6 +458,46 @@
                             `;
                         }
                     }
+=======
+    data: 'ID_USUARIO',
+    title: 'Acciones',
+    render: function(data, type, row) {
+        if (!data) return '<span class="text-muted">Sin acciones</span>';
+        
+        let botones = '<div class="btn-group btn-group-sm" role="group">';
+        
+        // Botón Resetear Contraseña
+        <?php if ($puedeResetPassword): ?>
+        botones += `<button type="button" class="btn btn-outline-primary" onclick="gestionUsuarios.resetPassword(${data})" title="Resetear Contraseña">
+                        <i class="bi bi-key"></i>
+                    </button>`;
+        <?php endif; ?>
+        
+        // Botón Editar Usuario
+        <?php if ($puedeEditar): ?>
+        botones += `<button type="button" class="btn btn-outline-warning" onclick="gestionUsuarios.editarUsuario(${data})" title="Editar Usuario">
+                        <i class="bi bi-pencil"></i>
+                    </button>`;
+        <?php endif; ?>
+        
+        // Botón Bloquear Usuario
+        <?php if ($puedeEliminar): ?>
+        botones += `<button type="button" class="btn btn-outline-danger" onclick="gestionUsuarios.eliminarUsuario(${data}, '${row.USUARIO || ''}', '${(row.NOMBRE_USUARIO || '').replace(/'/g, "\\'")}')" title="Bloquear Usuario">
+                        <i class="bi bi-person-x"></i>
+                    </button>`;
+        <?php endif; ?>
+        
+        botones += '</div>';
+        
+        // Si no tiene ningún permiso
+        <?php if (!$puedeResetPassword && !$puedeEditar && !$puedeEliminar): ?>
+        return '<span class="text-muted">Sin acciones permitidas</span>';
+        <?php else: ?>
+        return botones;
+        <?php endif; ?>
+    }
+}
+>>>>>>> proyectgroup/main
                 ],
                 language: {
                     url: '//cdn.datatables.net/plug-ins/1.11.5/i18n/es-ES.json'
@@ -682,6 +856,7 @@ generarPDFFallback(usuarios) {
             });
         }
 
+<<<<<<< HEAD
         async resetPassword(ID_USUARIO) {
             // Redirigir al formulario de reset con el ID del usuario
             window.location.href = `/sistema/public/resetear-contrasena?id=${ID_USUARIO}`;
@@ -704,6 +879,67 @@ generarPDFFallback(usuarios) {
             modal.show();
         }
 
+=======
+        resetPassword(ID_USUARIO) {
+    // Verificar permiso antes de resetear
+    fetch('/sistema/public/index.php?route=permisos&caso=verificarPermiso&objeto=GESTION_USUARIOS&accion=ACTUALIZAR&id_usuario=<?= $id_usuario ?>')
+        .then(response => response.json())
+        .then(data => {
+            if (data.data.tiene_permiso) {
+                window.location.href = `/sistema/public/resetear-contrasena?id=${ID_USUARIO}`;
+            } else {
+                alert('No tiene permisos para resetear contraseñas');
+            }
+        })
+        .catch(error => {
+            console.error('Error verificando permiso:', error);
+            alert('Error al verificar permisos');
+        });
+}
+
+       editarUsuario(ID_USUARIO) {
+    // Verificar permiso antes de editar
+    fetch('/sistema/public/index.php?route=permisos&caso=verificarPermiso&objeto=GESTION_USUARIOS&accion=ACTUALIZAR&id_usuario=<?= $id_usuario ?>')
+        .then(response => response.json())
+        .then(data => {
+            if (data.data.tiene_permiso) {
+                window.location.href = '/sistema/public/editar-usuario?editar=' + ID_USUARIO;
+            } else {
+                alert('No tiene permisos para editar usuarios');
+            }
+        })
+        .catch(error => {
+            console.error('Error verificando permiso:', error);
+            alert('Error al verificar permisos');
+        });
+}
+
+        eliminarUsuario(ID_USUARIO, usuario, nombre) {
+    // Verificar permiso antes de eliminar
+    fetch('/sistema/public/index.php?route=permisos&caso=verificarPermiso&objeto=GESTION_USUARIOS&accion=ELIMINAR&id_usuario=<?= $id_usuario ?>')
+        .then(response => response.json())
+        .then(data => {
+            if (data.data.tiene_permiso) {
+                document.getElementById('eliminar_id_usuario').value = ID_USUARIO;
+                document.getElementById('eliminar_nombre_usuario').textContent = `${usuario} - ${nombre}`;
+                
+                // Actualizar el título del modal dinámicamente
+                document.querySelector('#modalEliminarUsuario .modal-title').textContent = 'Bloquear Usuario';
+                document.querySelector('#modalEliminarUsuario #btnConfirmarEliminar').textContent = 'Bloquear';
+                document.querySelector('#modalEliminarUsuario #btnConfirmarEliminar').className = 'btn btn-warning';
+                
+                const modal = new bootstrap.Modal(document.getElementById('modalEliminarUsuario'));
+                modal.show();
+            } else {
+                alert('No tiene permisos para bloquear usuarios');
+            }
+        })
+        .catch(error => {
+            console.error('Error verificando permiso:', error);
+            alert('Error al verificar permisos');
+        });
+}
+>>>>>>> proyectgroup/main
         async confirmarEliminarUsuario() {
             const ID_USUARIO = document.getElementById('eliminar_id_usuario').value;
 

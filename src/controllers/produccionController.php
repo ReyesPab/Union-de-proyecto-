@@ -1136,4 +1136,166 @@ public function actualizarProducto() {
         echo json_encode(responseHTTP::status500('Error al actualizar producto: ' . $e->getMessage()));
     }
 }
+
+
+/**
+ * Registrar pérdidas de producción
+ */
+public function registrarPerdidasProduccion() {
+    error_log("🎯 INICIANDO registrarPerdidasProduccion - Method: " . $this->method);
+    
+    if ($this->method != 'post') {
+        error_log("❌ Método no permitido: " . $this->method);
+        echo json_encode(responseHTTP::status405());
+        return;
+    }
+    
+    // Iniciar sesión
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    
+    // Obtener datos del usuario desde la sesión
+    $id_usuario = $_SESSION['user_id'] ?? $_SESSION['id_usuario'] ?? null;
+    $modificado_por = $_SESSION['user_name'] ?? $_SESSION['usuario_nombre'] ?? $_SESSION['user_usuario'] ?? 'ADMIN';
+    
+    error_log("👤 Datos de sesión - ID Usuario: " . $id_usuario . ", Modificado por: " . $modificado_por);
+    
+    // USAR $_POST DIRECTAMENTE
+    $id_produccion = $_POST['id_produccion'] ?? $this->data['id_produccion'] ?? null;
+    $perdidas = $_POST['perdidas'] ?? $this->data['perdidas'] ?? [];
+    
+    // Procesar pérdidas desde JSON
+    if (is_string($perdidas)) {
+        $perdidas = json_decode($perdidas, true);
+    }
+    
+    error_log("🔍 Datos obtenidos - id_produccion: " . $id_produccion);
+    error_log("🔍 Pérdidas recibidas: " . print_r($perdidas, true));
+    
+    // Validar campos requeridos
+    if (empty($id_produccion)) {
+        error_log("❌ Campo requerido faltante: id_produccion");
+        echo json_encode(responseHTTP::status400("El ID de producción es obligatorio"));
+        return;
+    }
+    
+    if (empty($perdidas) || !is_array($perdidas) || count($perdidas) === 0) {
+        error_log("❌ No hay pérdidas registradas");
+        echo json_encode(responseHTTP::status400("Debe registrar al menos una pérdida"));
+        return;
+    }
+    
+    if (empty($id_usuario)) {
+        error_log("❌ No hay usuario en sesión");
+        echo json_encode(responseHTTP::status400("Usuario no autenticado"));
+        return;
+    }
+    
+    try {
+        // Preparar datos para el modelo
+        $datos = [
+            'id_produccion' => (int)$id_produccion,
+            'id_usuario' => (int)$id_usuario,
+            'perdidas' => $perdidas,
+            'modificado_por' => $modificado_por
+        ];
+        
+        error_log("🔍 Datos para registrar pérdidas: " . print_r($datos, true));
+        
+        // Llamar al modelo
+        $result = produccionModel::registrarPerdidasProduccion($datos);
+        
+        if ($result['success']) {
+            $response = [
+                'status' => 200,
+                'success' => true,
+                'message' => $result['message']
+            ];
+            error_log("✅ Pérdidas registradas exitosamente - ID Producción: " . $id_produccion);
+            echo json_encode($response);
+        } else {
+            $response = [
+                'status' => 400,
+                'success' => false,
+                'message' => $result['message']
+            ];
+            error_log("❌ Error al registrar pérdidas: " . $result['message']);
+            echo json_encode($response);
+        }
+    } catch (\Exception $e) {
+        error_log("💥 Error en controlador registrarPerdidasProduccion: " . $e->getMessage());
+        echo json_encode(responseHTTP::status500('Error al registrar pérdidas: ' . $e->getMessage()));
+    }
+}
+
+/**
+ * Obtener motivos de pérdida
+ */
+public function obtenerMotivosPerdida() {
+    error_log("🎯 INICIANDO obtenerMotivosPerdida - Method: " . $this->method);
+    
+    if ($this->method != 'get') {
+        error_log("❌ Método no permitido: " . $this->method);
+        echo json_encode(responseHTTP::status405());
+        return;
+    }
+    
+    try {
+        $result = produccionModel::obtenerMotivosPerdida();
+        
+        if ($result['success']) {
+            echo json_encode([
+                'status' => 200,
+                'data' => $result['data']
+            ]);
+        } else {
+            echo json_encode([
+                'status' => 400,
+                'message' => $result['message']
+            ]);
+        }
+    } catch (\Exception $e) {
+        error_log("💥 Error en controlador obtenerMotivosPerdida: " . $e->getMessage());
+        echo json_encode(responseHTTP::status500('Error al obtener motivos de pérdida'));
+    }
+}
+
+/**
+ * Obtener pérdidas por producción
+ */
+public function obtenerPerdidasPorProduccion() {
+    error_log("🎯 INICIANDO obtenerPerdidasPorProduccion - Method: " . $this->method);
+    
+    if ($this->method != 'get') {
+        error_log("❌ Método no permitido: " . $this->method);
+        echo json_encode(responseHTTP::status405());
+        return;
+    }
+    
+    // Usar $this->data para GET
+    if (empty($this->data['id_produccion'])) {
+        echo json_encode(responseHTTP::status400("El ID de producción es obligatorio"));
+        return;
+    }
+    
+    try {
+        $result = produccionModel::obtenerPerdidasPorProduccion($this->data['id_produccion']);
+        
+        if ($result['success']) {
+            echo json_encode([
+                'status' => 200,
+                'data' => $result['data']
+            ]);
+        } else {
+            echo json_encode([
+                'status' => 400,
+                'message' => $result['message']
+            ]);
+        }
+    } catch (\Exception $e) {
+        error_log("💥 Error en controlador obtenerPerdidasPorProduccion: " . $e->getMessage());
+        echo json_encode(responseHTTP::status500('Error al obtener pérdidas'));
+    }
+}
 }

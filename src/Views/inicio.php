@@ -318,6 +318,7 @@ $estadisticas = array_merge([
         </div>
       </div>
 
+<<<<<<< HEAD
       <!-- Solicitudes de Acceso Pendientes -->
       <div class="row mt-4">
         <div class="col-12">
@@ -334,6 +335,8 @@ $estadisticas = array_merge([
         </div>
       </div>
 
+=======
+>>>>>>> proyectgroup/main
       <!-- Gráficas -->
       <div class="row mt-4">
         <!-- Sección de Reporte de Compras -->
@@ -560,9 +563,12 @@ $estadisticas = array_merge([
 <!-- Main JS File -->
 <script src="/sistema/src/Views/assets/js/main.js"></script>
 
+<<<<<<< HEAD
 <!-- Solicitudes JS -->
 <script src="/sistema/src/Views/assets/js/solicitudes.js"></script>
 
+=======
+>>>>>>> proyectgroup/main
 <!-- Bootstrap Icons -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
 

@@ -33,7 +33,14 @@ $apiCases = [
     'obtenerProductos',
     'ingresarProductoInventario',
     'obtenerProductoPorId',     // 🆕 NUEVO
+<<<<<<< HEAD
     'actualizarProducto'        // 🆕 NUEVO     
+=======
+    'actualizarProducto',        // 🆕 NUEVO  
+    'registrarPerdidasProduccion',  // 🆕 NUEVO
+    'obtenerMotivosPerdida',        // 🆕 NUEVO
+    'obtenerPerdidasPorProduccion'  // 🆕 NUEVO   
+>>>>>>> proyectgroup/main
 ];
 
 if (in_array($caso, $apiCases)) {
@@ -99,7 +106,20 @@ if (in_array($caso, $apiCases)) {
             break;
         case 'actualizarProducto':    // 🆕 NUEVO
             $produccion->actualizarProducto();
+<<<<<<< HEAD
             break;                     
+=======
+            break;
+       case 'registrarPerdidasProduccion':  // 🆕 NUEVO
+        $produccion->registrarPerdidasProduccion();
+        break;
+    case 'obtenerMotivosPerdida':        // 🆕 NUEVO
+        $produccion->obtenerMotivosPerdida();
+        break;
+    case 'obtenerPerdidasPorProduccion': // 🆕 NUEVO
+        $produccion->obtenerPerdidasPorProduccion();
+        break;                          
+>>>>>>> proyectgroup/main
     }
     exit;
 }

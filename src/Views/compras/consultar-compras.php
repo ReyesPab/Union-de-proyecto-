@@ -308,8 +308,13 @@ try {
                                 <i class="bi bi-download"></i> Exportar Reporte
                             </button>
                             <ul class="dropdown-menu" aria-labelledby="dropdownExportar">
+<<<<<<< HEAD
                                 <li><a class="dropdown-item" href="#" onclick="exportarPDF()"><i class="bi bi-file-pdf"></i> Exportar PDF</a></li>
                                 <li><a class="dropdown-item" href="#" onclick="exportarExcel()"><i class="bi bi-file-spreadsheet"></i> Exportar Excel</a></li>
+=======
+                                <li><a class="dropdown-item" href="#" onclick="exportarPDF(); return false;"><i class="bi bi-file-pdf"></i> Exportar PDF</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="exportarExcel(); return false;"><i class="bi bi-file-spreadsheet"></i> Exportar Excel</a></li>
+>>>>>>> proyectgroup/main
                             </ul>
                         </div>
                     </div>
@@ -615,6 +620,7 @@ try {
         }
 
         function descargarReporte(idCompra) {
+<<<<<<< HEAD
     // Abrir en nueva ventana para descargar el PDF
     window.open(`/sistema/public/index.php?route=generar-pdf&id_compra=${idCompra}`, '_blank');
 }
@@ -622,10 +628,20 @@ try {
                 function exportarPDF() {
     // Obtener todos los filtros actuales
     const filtros = {
+=======
+     // Abrir en nueva ventana para descargar el PDF
+     window.open(`/sistema/public/index.php?route=generar-pdf&id_compra=${idCompra}`, '_blank');
+     }
+
+                function exportarPDF() {
+     // Obtener todos los filtros actuales
+     const filtros = {
+>>>>>>> proyectgroup/main
         fecha_inicio: document.getElementById('fecha_inicio').value,
         fecha_fin: document.getElementById('fecha_fin').value,
         id_proveedor: document.getElementById('id_proveedor').value,
         estado_compra: document.getElementById('estado_compra').value
+<<<<<<< HEAD
     };
     
     // Construir URL para exportar PDF con los mismos filtros
@@ -639,6 +655,21 @@ try {
     // Abrir en nueva ventana para generar el reporte PDF
     window.open(`/sistema/public/index.php?route=reporte-compras-pdf&${queryParams.toString()}`, '_blank');
 }
+=======
+     };
+    
+     // Construir URL para exportar PDF con los mismos filtros
+     const queryParams = new URLSearchParams();
+     Object.keys(filtros).forEach(key => {
+        if (filtros[key]) {
+            queryParams.append(key, filtros[key]);
+        }
+     });
+    
+      // Abrir en nueva ventana para generar el reporte PDF
+      window.open(`/sistema/public/index.php?route=reporte_consultas_pdf&${queryParams.toString()}`, '_blank');
+     }
+>>>>>>> proyectgroup/main
 
         function exportarExcel() {
             // Obtener todos los filtros actuales
@@ -657,6 +688,7 @@ try {
                 }
             });
             
+<<<<<<< HEAD
             // Aquí llamarías a tu endpoint para generar Excel
             alert('Exportando a Excel con los filtros actuales...');
             // window.open(`/sistema/public/generar_excel_compras.php?${queryParams.toString()}`, '_blank');
@@ -665,3 +697,12 @@ try {
     <?php require_once dirname(__DIR__) . '/partials/footer.php'; ?>
 </body>
 </html>
+=======
+            // Abrir en nueva ventana para generar el reporte Excel
+            window.open(`/sistema/public/index.php?route=reporte_compras_Excel&${queryParams.toString()}`, '_blank');
+        }
+    </script>    
+    <?php require_once dirname(__DIR__) . '/partials/footer.php'; ?>
+</body>
+</html>
+>>>>>>> proyectgroup/main

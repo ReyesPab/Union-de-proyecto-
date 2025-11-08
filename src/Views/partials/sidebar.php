@@ -1,13 +1,37 @@
 <?php
 use App\config\SessionHelper;
+<<<<<<< HEAD
+=======
+use App\config\PermisosHelper;
+use App\models\permisosModel;
+>>>>>>> proyectgroup/main
 
 // Iniciar sesión de forma segura
 SessionHelper::startSession();
 
+<<<<<<< HEAD
 $nombre = SessionHelper::getUserFullName() ?? 'Usuario';
 $rol = $_SESSION['usuario_rol'] ?? '';
 $userId = SessionHelper::getUserId();
 
+=======
+$nombre = $_SESSION['user_usuario'] ?? 'Usuario';
+$rol = $_SESSION['usuario_rol'] ?? '';
+$userId = SessionHelper::getUserId();
+
+// Obtener menú según permisos del usuario
+$menuItems = [];
+try {
+    $menuItems = permisosModel::obtenerMenuUsuario($userId);
+} catch (Exception $e) {
+    error_log("Error al cargar menú: " . $e->getMessage());
+    // Si hay error, mostrar menú básico
+    $menuItems = [
+        ['OBJETO' => 'INICIO', 'RUTA' => '/sistema/public/inicio', 'ICONO' => 'bi bi-house-door']
+    ];
+}
+
+>>>>>>> proyectgroup/main
 // Obtener foto de perfil usando el helper
 $fotoPerfil = SessionHelper::getUserPhoto();
 $rutaFoto = "/sistema/public/uploads/profiles/" . $fotoPerfil;
@@ -17,6 +41,19 @@ $rutaDefault = "/sistema/src/Views/assets/img/perfil.jpg";
 $rutaFinal = file_exists($_SERVER['DOCUMENT_ROOT'] . $rutaFoto) 
     ? $rutaFoto 
     : $rutaDefault;
+<<<<<<< HEAD
+=======
+
+// Función para verificar si un objeto está en el menú permitido
+function tienePermisoMenu($objeto, $menuItems) {
+    foreach ($menuItems as $item) {
+        if ($item['OBJETO'] === $objeto && $item['PERMISO_CONSULTAR'] == 1) {
+            return true;
+        }
+    }
+    return false;
+}
+>>>>>>> proyectgroup/main
 ?>
 
 <aside id="sidebar" class="sidebar">
@@ -29,14 +66,20 @@ $rutaFinal = file_exists($_SERVER['DOCUMENT_ROOT'] . $rutaFoto)
     <?php endif; ?>
   </div>
 
+<<<<<<< HEAD
 
   <ul class="nav flex-column px-2" id="sidebar-nav">
+=======
+  <ul class="nav flex-column px-2" id="sidebar-nav">
+    <!-- Inicio - siempre visible -->
+>>>>>>> proyectgroup/main
     <li class="nav-item">
       <a href="/sistema/public/inicio" class="nav-link active">
         <i class="bi bi-house-door"></i><span>Inicio</span>
       </a>
     </li>
 
+<<<<<<< HEAD
  <!-- <li class="nav-item">
   <a class="nav-link active" href="/sistema/public/dashboard">
     <i class="bi bi-grid"></i>
@@ -44,22 +87,51 @@ $rutaFinal = file_exists($_SERVER['DOCUMENT_ROOT'] . $rutaFoto)
   </a>
 </li> -->
 
+=======
+    <!-- Módulo Usuarios - solo si tiene permiso -->
+    <?php if (tienePermisoMenu('GESTION_USUARIOS', $menuItems) || SessionHelper::isAdmin()): ?>
+>>>>>>> proyectgroup/main
     <li class="nav-item">
       <button class="nav-link collapsed" data-bs-toggle="collapse" data-bs-target="#usuarios-nav">
         <i class="bi bi-people"></i><span>Usuarios</span><i class="bi bi-chevron-down ms-auto"></i>
       </button>
       <ul id="usuarios-nav" class="collapse nav-submenu">
+<<<<<<< HEAD
         <li><a href="/sistema/public/gestion-usuarios"><i class="bi bi-circle"></i>Registrados</a></li>
         <li><a href="/sistema/public/cambiar-password"><i class="bi bi-circle"></i>Cambiar Contraseña</a></li>
         <li><a href="/sistema/public/usuarios_asignar"><i class="bi bi-circle"></i>Permisos</a></li>
       </ul>
     </li>
 
+=======
+        <?php if (tienePermisoMenu('GESTION_USUARIOS', $menuItems)): ?>
+        <li><a href="/sistema/public/gestion-usuarios"><i class="bi bi-circle"></i>Registrados</a></li>
+        <?php endif; ?>
+        
+        <?php if (tienePermisoMenu('CREAR_USUARIO', $menuItems)): ?>
+        <li><a href="/sistema/public/crear-usuario"><i class="bi bi-circle"></i>Crear Usuario</a></li>
+        <?php endif; ?>
+        
+         <?php if (tienePermisoMenu('CAMBIAR_CONTRASENA', $menuItems)): ?>
+        <li><a href="/sistema/public/cambiar-password"><i class="bi bi-circle"></i>Cambiar Contraseña</a></li>
+        <?php endif; ?>
+
+        <?php if (tienePermisoMenu('GESTION_PERMISOS', $menuItems)): ?>
+        <li><a href="/sistema/public/permisos-usuarios"><i class="bi bi-circle"></i>Permisos</a></li>
+        <?php endif; ?>
+      </ul>
+    </li>
+    <?php endif; ?>
+
+    <!-- Módulo Compras - solo si tiene permiso -->
+    <?php if (tienePermisoMenu('compras', $menuItems) || SessionHelper::isAdmin()): ?>
+>>>>>>> proyectgroup/main
     <li class="nav-item">
       <button class="nav-link collapsed" data-bs-toggle="collapse" data-bs-target="#compras-nav">
         <i class="bi bi-basket"></i><span>Compras</span><i class="bi bi-chevron-down ms-auto"></i>
       </button>
       <ul id="compras-nav" class="collapse nav-submenu">
+<<<<<<< HEAD
         <li><a href="/sistema/public/gestion-proveedores"><i class="bi bi-circle"></i>Proveedores</a></li>
         <li><a href="/sistema/public/consultar-ordenes-pendientes"><i class="bi bi-circle"></i>Órdenes de Compras</a></li>
         <li><a href="/sistema/public/consultar-compras"><i class="bi bi-circle"></i>Compras realizadas</a></li>
@@ -79,6 +151,59 @@ $rutaFinal = file_exists($_SERVER['DOCUMENT_ROOT'] . $rutaFoto)
       </ul>
     </li>
 
+=======
+        <?php if (tienePermisoMenu('GESTION_PROVEEDORES', $menuItems)): ?>
+        <li><a href="/sistema/public/gestion-proveedores"><i class="bi bi-circle"></i>Proveedores</a></li>
+        <?php endif; ?>
+        
+        <?php if (tienePermisoMenu('ÓRDENES_DE_COMPRAS', $menuItems)): ?>
+        <li><a href="/sistema/public/consultar-ordenes-pendientes"><i class="bi bi-circle"></i>Órdenes de Compras</a></li>
+        <?php endif; ?>
+        
+        <?php if (tienePermisoMenu('CONSULTAR_COMPRAS', $menuItems)): ?>
+        <li><a href="/sistema/public/consultar-compras"><i class="bi bi-circle"></i>Compras realizadas</a></li>
+        <?php endif; ?>
+        
+        <?php if (tienePermisoMenu('GESTION_MATERIA_PRIMA', $menuItems)): ?>
+        <li><a href="/sistema/public/gestion-materia-prima"><i class="bi bi-circle"></i>Materia Prima</a></li>
+        <?php endif; ?>
+      </ul>
+    </li>
+    <?php endif; ?>
+
+    <!-- Módulo Producción - solo si tiene permiso -->
+    <?php if (tienePermisoMenu('Producción', $menuItems) || SessionHelper::isAdmin()): ?>
+    <li class="nav-item">
+      <button class="nav-link collapsed" data-bs-toggle="collapse" data-bs-target="#ventas-nav">
+        <i class="bi bi-cash-stack"></i><span>Producción</span><i class="bi bi-chevron-down ms-auto"></i>
+      </button>
+      <ul id="ventas-nav" class="collapse nav-submenu">
+        <?php if (tienePermisoMenu('CREAR_ORDEN_DE_PRODUCCION', $menuItems)): // Asumiendo que usarás el mismo permiso ?>
+        <li><a href="/sistema/public/crear-produccion"><i class="bi bi-circle"></i>Nueva orden</a></li>
+        <?php endif; ?>
+        
+        <?php if (tienePermisoMenu('GESTION_PRODUCCION', $menuItems)): ?>
+        <li><a href="/sistema/public/gestion-produccion"><i class="bi bi-circle"></i>Gestión de producción</a></li> 
+        <?php endif; ?>
+        
+        <?php if (tienePermisoMenu('VER_RECETAS', $menuItems)): ?>
+        <li><a href="/sistema/public/ver-recetas"><i class="bi bi-circle"></i>Ver recetas</a></li>
+        <?php endif; ?>
+        
+        <?php if (tienePermisoMenu('GESTION_PRODUCTOS_ELABORADOS', $menuItems)): ?>
+        <li><a href="/sistema/public/gestion-productos"><i class="bi bi-circle"></i>Productos elaborados</a></li>
+        <?php endif; ?>
+
+       
+        <li><a href="/sistema/public/perdidas-produccion"><i class="bi bi-circle"></i>Pérdidas</a></li>
+               
+      </ul>
+    </li>
+    <?php endif; ?>
+
+    <!-- Módulo Inventarios - solo si tiene permiso -->
+    <?php if (tienePermisoMenu('inventario', $menuItems) || SessionHelper::isAdmin()): ?>
+>>>>>>> proyectgroup/main
     <li class="nav-item">
       <button class="nav-link collapsed" data-bs-toggle="collapse" data-bs-target="#inventarios-nav">
         <i class="bi bi-box-seam"></i><span>Inventarios</span><i class="bi bi-chevron-down ms-auto"></i>
@@ -88,12 +213,20 @@ $rutaFinal = file_exists($_SERVER['DOCUMENT_ROOT'] . $rutaFoto)
         <li><a href='/sistema/public/gestion-inventario-productos'><i class="bi bi-circle"></i>Productos</a></li>
       </ul>
     </li>
+<<<<<<< HEAD
 
+=======
+    <?php endif; ?>
+
+    <!-- Bitácora - solo si tiene permiso -->
+    <?php if (tienePermisoMenu('BITACORA', $menuItems) || SessionHelper::isAdmin()): ?>
+>>>>>>> proyectgroup/main
     <li class="nav-item mt-2">
       <a href="/sistema/public/bitacora" class="nav-link">
         <i class="bi bi-list-check"></i><span>Bitácora</span>
       </a>
     </li>
+<<<<<<< HEAD
 
     <li class="nav-item">
     <a href="/sistema/public/gestion-backups" class="nav-link">
@@ -117,6 +250,39 @@ $rutaFinal = file_exists($_SERVER['DOCUMENT_ROOT'] . $rutaFoto)
 </aside>
 
 <!-- ===================== ESTILOS MODERNOS ===================== -->
+=======
+    <?php endif; ?>
+
+ <?php if (tienePermisoMenu('BITACORA', $menuItems) || SessionHelper::isAdmin()): ?>
+         <li class="nav-item mt-2">
+      <a href="/sistema/public/permisos-usuarios" class="nav-link">
+        <i class="bi bi-house-door"></i><span>Nosotros</span>
+      </a>
+    </li>
+    <?php endif; ?>
+
+    <!-- Respaldos - solo si tiene permiso -->
+    <?php if (tienePermisoMenu('RESPALDOS_SISTEMA', $menuItems) || SessionHelper::isAdmin()): ?>
+    <li class="nav-item">
+      <a href="/sistema/public/gestion-backups" class="nav-link">
+        <i class="bi bi-database"></i><span>Respaldos</span>
+      </a>
+    </li>
+    <?php endif; ?>
+
+    <!-- Si no tiene ningún permiso, mostrar mensaje -->
+    <?php if (empty($menuItems) && !SessionHelper::isAdmin()): ?>
+    <li class="nav-item">
+      <a href="#" class="nav-link text-muted">
+        <i class="bi bi-info-circle"></i><span>Sin permisos asignados</span>
+      </a>
+    </li>
+    <?php endif; ?>
+  </ul>
+</aside>
+
+<!-- Mantener los mismos estilos -->
+>>>>>>> proyectgroup/main
 <style>
 .sidebar {
   position: fixed;
@@ -227,4 +393,8 @@ $rutaFinal = file_exists($_SERVER['DOCUMENT_ROOT'] . $rutaFoto)
     transform: translateX(0);
   }
 }
+<<<<<<< HEAD
 </style>
+=======
+</style>
+>>>>>>> proyectgroup/main

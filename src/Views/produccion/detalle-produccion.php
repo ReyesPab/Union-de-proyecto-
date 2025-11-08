@@ -54,6 +54,15 @@ if (!$id_produccion) {
             --success-color: #28a745;
             --warning-color: #ffc107;
             --danger-color: #dc3545;
+<<<<<<< HEAD
+=======
+            /* Paleta anaranjada para encabezados */
+            --orange-start: #ffb35c;   /* claro */
+            --orange-end: #c95a00;     /* más oscuro */
+            /* Paleta café claro para cabeceras superiores */
+            --coffee-start: #f0d7c3;   /* café claro */
+            --coffee-end: #8b5e3c;     /* café más oscuro */
+>>>>>>> proyectgroup/main
         }
         
         body {
@@ -63,8 +72,39 @@ if (!$id_produccion) {
         }
         
         .navbar-custom {
+<<<<<<< HEAD
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+=======
+            background: transparent; /* fondo del nav sin color para poder limitar el ancho */
+            padding: 0; /* quitamos padding para que lo controle el contenedor interno */
+        }
+        .navbar-custom > .container {
+            background: linear-gradient(135deg, var(--orange-start) 0%, var(--orange-end) 100%);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            color: #111;
+            border-radius: 14px;
+            margin: 8px auto; /* separarlo del borde superior */
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.15);
+            padding-top: .6rem;
+            padding-bottom: .6rem;
+        }
+        .navbar-custom .navbar-brand,
+        .navbar-custom .navbar-text,
+        .navbar-custom .nav-link,
+        .navbar-custom .navbar-brand i {
+            color: #111 !important;
+        }
+        .navbar-custom .btn-outline-light {
+            color: #111;
+            border-color: #111;
+        }
+        .navbar-custom .btn-outline-light:hover {
+            background-color: #111;
+            color: #fff;
+            border-color: #111;
+>>>>>>> proyectgroup/main
         }
         
         .main-container {
@@ -76,9 +116,17 @@ if (!$id_produccion) {
         }
         
         .header-gradient {
+<<<<<<< HEAD
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: white;
             padding: 25px 0;
+=======
+            background: linear-gradient(135deg, var(--orange-start) 0%, var(--orange-end) 100%);
+            color: #111;
+            padding: 25px 0;
+            border-radius: 14px;
+            overflow: hidden;
+>>>>>>> proyectgroup/main
         }
         
         .info-card {
@@ -108,8 +156,14 @@ if (!$id_produccion) {
         }
         
         .table-custom thead {
+<<<<<<< HEAD
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: white;
+=======
+            /* Encabezado de tablas en degradado anaranjado con texto negro */
+            background: linear-gradient(135deg, var(--orange-start) 0%, var(--orange-end) 100%);
+            color: #111 !important;
+>>>>>>> proyectgroup/main
         }
         
         .timeline {
@@ -143,6 +197,21 @@ if (!$id_produccion) {
             background: var(--primary-color);
         }
 
+<<<<<<< HEAD
+=======
+        /* Encabezados de tarjetas en degradado anaranjado */
+        .card-header-custom {
+            background: linear-gradient(135deg, var(--orange-start) 0%, var(--orange-end) 100%);
+            color: #111 !important;
+            border-bottom: none;
+        }
+
+        .card-header-custom h4,
+        .card-header-custom i {
+            color: inherit !important;
+        }
+
+>>>>>>> proyectgroup/main
         /* Estilos para el modal de finalización */
 .perdida-item {
     border: 1px solid #e9ecef;
@@ -320,7 +389,11 @@ if (!$id_produccion) {
                 <div class="col-lg-8">
                     <!-- Información de la Producción -->
                     <div class="main-container mb-4">
+<<<<<<< HEAD
                         <div class="card-header card-header-custom text-white py-3">
+=======
+                        <div class="card-header card-header-custom py-3">
+>>>>>>> proyectgroup/main
                             <h4 class="mb-0">
                                 <i class="fas fa-info-circle me-2"></i>Información General
                             </h4>
@@ -373,7 +446,11 @@ if (!$id_produccion) {
 
                     <!-- Materias Primas Utilizadas -->
                     <div class="main-container mb-4">
+<<<<<<< HEAD
                         <div class="card-header card-header-custom text-white py-3">
+=======
+                        <div class="card-header card-header-custom py-3">
+>>>>>>> proyectgroup/main
                             <h4 class="mb-0">
                                 <i class="fas fa-boxes me-2"></i>Materias Primas Utilizadas
                             </h4>
@@ -407,7 +484,11 @@ if (!$id_produccion) {
 
                     <!-- Movimientos en Cardex -->
                     <div class="main-container mb-4">
+<<<<<<< HEAD
                         <div class="card-header card-header-custom text-white py-3">
+=======
+                        <div class="card-header card-header-custom py-3">
+>>>>>>> proyectgroup/main
                             <h4 class="mb-0">
                                 <i class="fas fa-history me-2"></i>Movimientos de Inventario
                             </h4>
@@ -437,7 +518,11 @@ if (!$id_produccion) {
                 <div class="col-lg-4">
                     <!-- Historial de Bitácora -->
                     <div class="main-container mb-4">
+<<<<<<< HEAD
                         <div class="card-header card-header-custom text-white py-3">
+=======
+                        <div class="card-header card-header-custom py-3">
+>>>>>>> proyectgroup/main
                             <h4 class="mb-0">
                                 <i class="fas fa-clipboard-list me-2"></i>Historial del Sistema
                             </h4>
@@ -451,7 +536,11 @@ if (!$id_produccion) {
 
                     <!-- Información de Auditoría -->
                     <div class="main-container">
+<<<<<<< HEAD
                         <div class="card-header card-header-custom text-white py-3">
+=======
+                        <div class="card-header card-header-custom py-3">
+>>>>>>> proyectgroup/main
                             <h4 class="mb-0">
                                 <i class="fas fa-user-shield me-2"></i>Información de Auditoría
                             </h4>

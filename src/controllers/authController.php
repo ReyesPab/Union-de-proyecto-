@@ -64,6 +64,11 @@ public function login() {
         // Debug log para verificar los datos antes de enviar la respuesta
         error_log("Datos de usuario antes de respuesta: " . print_r($result['user'], true));
         
+        $_SESSION['id_rol'] = $result['user']['ID_ROL']; // ← LÍNEA AGREGADA
+        $_SESSION['rol'] = $result['user']['ROL']; // ← LÍNEA AGREGADA (opcional)
+
+        $_SESSION['foto_perfil'] = $fotoPerfil;
+        
         $response = [
             'status' => 'success',
             'message' => 'Login exitoso',
@@ -71,6 +76,7 @@ public function login() {
                 'user' => $result['user'],
                 'primer_ingreso' => $result['user']['PRIMER_INGRESO'],
                 'id_usuario' => $result['user']['ID_USUARIO'],
+                'id_rol' => $result['user']['ID_ROL'], // ← LÍNEA AGREGADA
                 'requiere_2fa' => $result['requiere_2fa'],
                 'session_data' => [
                     'user_id' => $result['user']['ID_USUARIO'],
@@ -79,6 +85,9 @@ public function login() {
                     'estado_usuario' => $result['user']['ESTADO_USUARIO'],
                     'foto_perfil' => $fotoPerfil,
                     'id_rol' => $result['user']['ID_ROL']  // Aseguramos que ID_ROL esté presente
+                    'id_rol' => $result['user']['ID_ROL'], // ← LÍNEA AGREGADA
+                    'rol' => $result['user']['ROL'], // ← LÍNEA AGREGADA (opcional)
+                    'foto_perfil' => $fotoPerfil
                 ]
             ]
         ];

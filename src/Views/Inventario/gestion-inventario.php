@@ -1,4 +1,17 @@
 <?php 
+<<<<<<< HEAD
+=======
+
+// ========== VERIFICACIÓN DE PERMISOS ==========
+require_once __DIR__ . '/../../config/SessionHelper.php';
+require_once __DIR__ . '/../../config/PermisosHelper.php';
+use App\config\SessionHelper;
+use App\config\PermisosHelper;
+
+PermisosHelper::requirePermission('GESTION_INVENTARIO', 'CONSULTAR');
+$puedeEditar = PermisosHelper::checkPermission('GESTION_INVENTARIO', 'ACTUALIZAR');
+
+>>>>>>> proyectgroup/main
 require_once __DIR__ . '/../partials/header.php'; 
 require_once __DIR__ . '/../partials/sidebar.php'; 
 ?>

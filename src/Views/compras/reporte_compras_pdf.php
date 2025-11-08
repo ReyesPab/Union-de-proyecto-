@@ -12,6 +12,7 @@ try {
     require_once dirname(__DIR__, 2) . '/models/comprasModel.php';
     $comprasModel = new comprasModel();
     
+<<<<<<< HEAD
     // Obtener compras con los filtros aplicados
     $resultado = $comprasModel->obtenerComprasParaReporte($fecha_inicio, $fecha_fin, $id_proveedor, $estado_compra);
     
@@ -20,6 +21,15 @@ try {
     }
     
     $compras = $resultado['data'];
+=======
+    // Obtener compras con los filtros aplicados (método devuelve array directamente)
+    $compras = $comprasModel->obtenerComprasFiltradas([
+        'fecha_inicio'  => $fecha_inicio,
+        'fecha_fin'     => $fecha_fin,
+        'id_proveedor'  => $id_proveedor,
+        'estado_compra' => $estado_compra,
+    ]);
+>>>>>>> proyectgroup/main
     
 } catch (Exception $e) {
     die("Error al cargar compras para reporte: " . $e->getMessage());
@@ -302,4 +312,8 @@ function getClaseEstado($estado) {
         default: return 'estado-activa';
     }
 }
+<<<<<<< HEAD
 ?>
+=======
+?>
+>>>>>>> proyectgroup/main
